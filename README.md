@@ -1,53 +1,44 @@
 # Bitcoin Market Sentiment vs Trader Performance Analysis
 
-## Overview
+## Project Overview
 
-This project analyzes the relationship between Bitcoin market sentiment and trader performance using two datasets:
+This project explores the relationship between Bitcoin market sentiment and trader performance using Hyperliquid historical trading data and the Bitcoin Fear & Greed Index.
 
-1. Hyperliquid Historical Trader Data
-2. Bitcoin Fear & Greed Index
-
-The objective is to identify how market sentiment influences trading outcomes, profitability, and trader behavior.
+The objective is to identify how market psychology affects trading profitability, win rates, and trading behavior. By combining sentiment data with real trading activity, the analysis uncovers patterns that can help traders make more informed decisions.
 
 ---
 
 ## Problem Statement
 
-Financial markets are heavily influenced by investor psychology. The Bitcoin Fear & Greed Index provides a daily measure of market sentiment, while Hyperliquid trading data contains detailed trader activity.
+Financial markets are strongly influenced by investor emotions. The Bitcoin Fear & Greed Index captures overall market sentiment, while Hyperliquid trading data records actual trader activity.
 
-This project combines both datasets to answer:
+This project investigates:
 
-* Does trader performance vary with market sentiment?
-* Which sentiment conditions produce the highest profitability?
-* Are certain trading behaviors more successful during Fear or Greed periods?
-* Can sentiment data be used to improve trading strategies?
+* How trader profitability changes under different market sentiments.
+* Whether Fear or Greed conditions lead to better trading outcomes.
+* The relationship between sentiment and trading performance.
+* Actionable insights that can support smarter trading strategies.
 
 ---
 
-## Dataset Information
+## Datasets Used
 
-### Hyperliquid Historical Trader Data
+### 1. Hyperliquid Historical Trader Data
 
-Columns include:
+The dataset contains detailed trading activity including:
 
 * Account
 * Coin
 * Execution Price
 * Size USD
-* Side
+* Side (BUY / SELL)
 * Direction
 * Closed PnL
 * Timestamp IST
 
-### Bitcoin Fear & Greed Index
+### 2. Bitcoin Fear & Greed Index
 
-Columns include:
-
-* Date
-* Classification
-* Value
-
-Sentiment Categories:
+The dataset contains daily Bitcoin market sentiment:
 
 * Extreme Fear
 * Fear
@@ -57,25 +48,30 @@ Sentiment Categories:
 
 ---
 
-## Methodology
+## Data Preprocessing
 
-### Data Preprocessing
+The following preprocessing steps were performed:
 
-* Loaded both datasets using Pandas
-* Converted timestamps into datetime format
-* Extracted trading dates
-* Standardized sentiment dates
-* Merged datasets using the date column
-* Created a win/loss indicator based on Closed PnL
+1. Loaded both datasets using Pandas.
+2. Converted trade timestamps into datetime format.
+3. Extracted date information from trading records.
+4. Standardized sentiment dates.
+5. Merged both datasets using the date column.
+6. Created a win indicator based on positive Closed PnL.
+7. Checked merged data for missing values.
 
-### Analysis Performed
+---
+
+## Analysis Performed
+
+The following analyses were conducted:
 
 * Overall Win Rate Analysis
-* Sentiment-wise Win Rate
+* Sentiment-wise Win Rate Analysis
 * Average Profit Analysis
 * Total Profit Analysis
-* Buy vs Sell Performance
-* Direction-wise Profitability
+* Buy vs Sell Performance Analysis
+* Direction-wise Profitability Analysis
 * Market Sentiment Comparison
 
 ---
@@ -84,7 +80,7 @@ Sentiment Categories:
 
 ### Overall Win Rate
 
-41.13%
+**41.13%**
 
 ### Sentiment-wise Win Rate
 
@@ -106,13 +102,65 @@ Sentiment Categories:
 | Greed         | 42.74       |
 | Extreme Greed | 67.89       |
 
-### Major Findings
+### Total Profit Generated
 
-* Extreme Greed produced the highest win rate.
-* Extreme Greed generated the highest average profit per trade.
-* Fear periods generated the highest cumulative profit.
-* Sell-side trades performed strongly during Greed and Extreme Greed conditions.
-* Market sentiment significantly impacts trading outcomes.
+| Sentiment     | Total PnL |
+| ------------- | --------- |
+| Extreme Fear  | 739,110   |
+| Fear          | 3,357,155 |
+| Neutral       | 1,292,921 |
+| Greed         | 2,150,129 |
+| Extreme Greed | 2,715,171 |
+
+---
+
+## Visualization
+
+![Average Profit by Market Sentiment](images/avg_profit_sentiment.png)
+
+### Insight
+
+The visualization demonstrates that trader profitability varies significantly across market sentiment conditions.
+
+Extreme Greed generated the highest average profit per trade, followed by Fear. Neutral and Extreme Fear periods produced comparatively lower profitability.
+
+This indicates that market sentiment is an important factor influencing trader performance.
+
+---
+
+## Key Findings
+
+### Finding 1
+
+Extreme Greed achieved the highest win rate (**46.49%**).
+
+### Finding 2
+
+Extreme Greed generated the highest average profit per trade (**67.89 USD**).
+
+### Finding 3
+
+Fear periods generated the highest cumulative profit (**3.36 Million USD**).
+
+### Finding 4
+
+Sell-side trades generally performed better during Greed and Extreme Greed conditions.
+
+### Finding 5
+
+Market sentiment has a measurable impact on trading outcomes and trader behavior.
+
+---
+
+## Trading Recommendations
+
+Based on the analysis:
+
+* Monitor sentiment indicators before entering trades.
+* Consider profit-taking opportunities during Extreme Greed conditions.
+* Watch Fear periods carefully, as they generated the highest cumulative profits.
+* Combine sentiment analysis with technical indicators.
+* Incorporate sentiment metrics into trading and risk management systems.
 
 ---
 
@@ -123,6 +171,7 @@ Sentiment Categories:
 * NumPy
 * Matplotlib
 * Jupyter Notebook
+* Git
 * GitHub
 
 ---
@@ -142,6 +191,9 @@ primetrade-sentiment-analysis
 ├── report
 │   └── report.md
 │
+├── images
+│   └── avg_profit_sentiment.png
+│
 └── README.md
 ```
 
@@ -149,6 +201,8 @@ primetrade-sentiment-analysis
 
 ## Conclusion
 
-The analysis demonstrates a strong relationship between Bitcoin market sentiment and trader performance.
+This analysis demonstrates a clear relationship between Bitcoin market sentiment and trader performance.
 
-Extreme Greed periods achieved the highest win rate and average profitability, while Fear periods generated the highest cumulative profit. These findings suggest that incorporating sentiment indicators into trading strategies can improve decision-making and risk management.
+Extreme Greed periods produced the highest win rates and average profitability, while Fear periods generated the highest cumulative profits.
+
+The findings suggest that incorporating market sentiment into trading strategies can improve decision-making, enhance risk management, and support more effective trading outcomes.
